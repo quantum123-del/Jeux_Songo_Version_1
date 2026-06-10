@@ -1,0 +1,61 @@
+<!--
+  Jeu de Songo - interface simple
+  Fichiers : index.html, style.css, script.js
+  Ouvrir index.html via un serveur local pour jouer (ex: python -m http.server 8000)
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeu de Songo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <h1>Jeu de Songo</h1>
+      <p>Deux joueurs sur le même écran, règles fidèles au Songo Ekang.</p>
+    </header>
+
+    <section class="info-panel">
+      <div class="score-box">
+        <div>
+          <span class="player-label north-label">Nord</span>
+          <strong id="north-score">0</strong>
+        </div>
+        <div>
+          <span class="player-label south-label">Sud</span>
+          <strong id="south-score">0</strong>
+        </div>
+      </div>
+
+      <div class="status-panel">
+        <p><strong>Joueur actif :</strong> <span id="current-player">Sud</span></p>
+        <p id="game-message">Clique sur une case de ton camp pour jouer.</p>
+      </div>
+
+      <button id="new-game-button" type="button">Nouvelle partie</button>
+    </section>
+
+    <section class="board-panel">
+      <div class="row-label">Nord</div>
+      <div id="north-row" class="board-row"></div>
+      <div class="row-label">Sud</div>
+      <div id="south-row" class="board-row"></div>
+    </section>
+
+    <section class="legend-panel">
+      <h2>Règles rapides</h2>
+      <ul>
+        <li>Chaque camp a 7 cases, 5 graines par case au départ.</li>
+        <li>On sème de droite à gauche dans son camp, puis de gauche à droite chez l’adversaire.</li>
+        <li>Capture uniquement dans le camp adverse, sauf la case n°1 sauf chaîne.</li>
+        <li>Si un camp adverse est vide, le prochain coup doit lui apporter au moins 7 graines si possible.</li>
+        <li>Fin : 40 graines, moins de 10 graines sur le plateau, ou solidarité impossible.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+:root {
+  color-scheme: light;
+  /*
+    Variables de thème : modifiez les couleurs pour personnaliser l'apparence.
+    Ce fichier contient uniquement du style pour l'UI simple du jeu.
+  */
+  --bg: #f6f3ed;
+  --panel: #ffffff;
+  --border: #c0b8a8;
+  --text: #2e2a24;
+  --accent: #6b4f3f;
+  --accent-soft: #d9b89d;
+  --danger: #a84c4c;
+  --success: #3a6f5c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top, #f9f6ef 0%, #e8dcca 45%, #d6c8af 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 2.2rem;
+}
+
+.info-panel {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--border);
+}
+
+.score-box {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.score-box div {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.player-label {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  color: #6b5c4f;
+}
+
+.north-label {
+  color: #3b3d60;
+}
+
+.south-label {
+  color: #4f3f31;
+}
+
+.status-panel p {
+  margin: 6px 0;
+}
+
+#new-game-button {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#new-game-button:hover {
+  background: #5e4132;
+}
+
+.board-panel {
+  display: grid;
+  gap: 8px;
+}
+
+.row-label {
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pit {
+  min-height: 100px;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #fffefa 0%, #f1e7d8 100%);
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pit:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.pit.disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.pit.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(107, 79, 63, 0.12);
+}
+
+.pit strong {
+  font-size: 1.2rem;
+}
+
+.pit small {
+  color: #7a6f63;
+}
+
+.legend-panel {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.88);
+}
+
+.legend-panel ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.legend-panel li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .board-row {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
